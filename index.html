@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buzzer</title>
+  <meta name="description" content="Un buzzer en ligne pour vos quiz et blind tests : le premier qui buzze bloque les autres.">
+  <meta name="theme-color" content="#14121f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Unbounded:wght@700;900&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main>
+    <p id="alerte" class="alerte" role="alert" hidden></p>
+
+    <section id="ecran-accueil" class="ecran" aria-labelledby="titre-accueil">
+      <header class="logo">
+        <h1 id="titre-accueil">Buzzer</h1>
+        <p>Le premier qui buzze a la main.</p>
+      </header>
+
+      <form id="form-rejoindre" class="carte">
+        <h2>Rejoindre une partie</h2>
+        <div class="champ">
+          <label for="rejoindre-code">Code de la partie</label>
+          <input id="rejoindre-code" name="code" type="text" required minlength="4" maxlength="4"
+                 pattern="[A-Za-z]{4}" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                 title="4 lettres">
+        </div>
+        <div class="champ">
+          <label for="rejoindre-nom">Ton pseudo</label>
+          <input id="rejoindre-nom" name="nom" type="text" required maxlength="20" autocomplete="nickname">
+        </div>
+        <button type="submit" class="bouton">Rejoindre</button>
+      </form>
+
+      <p class="separateur">ou</p>
+      <button id="bouton-vers-creer" type="button" class="bouton secondaire">Créer une partie</button>
+    </section>
+
+    <section id="ecran-creer" class="ecran" aria-labelledby="titre-creer" hidden>
+      <button id="bouton-retour" type="button" class="lien">&lt; Retour</button>
+      <h1 id="titre-creer">Nouvelle partie</h1>
+
+      <form id="form-creer" class="pile">
+        <div class="champ">
+          <label for="creer-nom">Ton pseudo</label>
+          <input id="creer-nom" name="nom" type="text" required maxlength="20" autocomplete="nickname">
+        </div>
+
+        <fieldset class="modes">
+          <legend>Mode de jeu</legend>
+          <label class="option">
+            <input type="radio" name="mode" value="host" checked>
+            <span class="option-corps">
+              <span class="option-titre">Je suis l'animateur</span>
+              <span class="option-desc">Tu réarmes les buzzers, tu ne joues pas.</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="mode" value="host_plays">
+            <span class="option-corps">
+              <span class="option-titre">Je réarme et je joue</span>
+              <span class="option-desc">Tu réarmes les buzzers et tu buzzes aussi.</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="mode" value="auto">
+            <span class="option-corps">
+              <span class="option-titre">Réarmement automatique</span>
+              <span class="option-desc">Les buzzers se réarment seuls après un délai.</span>
+            </span>
+          </label>
+        </fieldset>
+
+        <div id="bloc-delai" class="champ" hidden>
+          <label for="creer-delai">Délai avant réarmement (en secondes)</label>
+          <input id="creer-delai" name="delai" type="number" min="2" max="30" value="5" inputmode="numeric">
+        </div>
+
+        <button type="submit" class="bouton bas">Créer la partie</button>
+      </form>
+    </section>
+
+    <section id="ecran-partie" class="ecran" aria-labelledby="titre-partie" hidden>
+      <h1 id="titre-partie" class="visuellement-cache">Partie en cours</h1>
+
+      <div class="entete">
+        <div>
+          <p class="petit">Code de la partie</p>
+          <p id="code-partie" class="code"></p>
+        </div>
+        <button id="bouton-partager" type="button" class="bouton secondaire compact">Copier le lien</button>
+      </div>
+
+      <div class="statut" aria-live="polite">
+        <p id="statut-titre" class="statut-titre"></p>
+        <p id="statut-sous" class="statut-sous"></p>
+      </div>
+
+      <button id="bouton-buzzer" type="button" class="buzzer" data-etat="arme">
+        <span id="buzzer-libelle">Buzz</span>
+      </button>
+
+      <div id="panneau-gagnant" class="panneau-gagnant" hidden>
+        <p id="panneau-etiquette" class="petit"></p>
+        <p id="panneau-nom" class="panneau-nom"></p>
+      </div>
+
+      <button id="bouton-rearmer" type="button" class="bouton" hidden>Réarmer les buzzers</button>
+
+      <h2 id="titre-joueurs" class="petit">Joueurs</h2>
+      <ul id="liste-joueurs" class="joueurs" aria-labelledby="titre-joueurs"></ul>
+
+      <button id="bouton-quitter" type="button" class="lien">Quitter la partie</button>
+    </section>
+  </main>
+</body>
+</html>
