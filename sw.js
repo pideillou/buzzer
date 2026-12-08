@@ -1,5 +1,5 @@
 // Service worker minimal : réseau d'abord, cache en secours pour les fichiers de l'app.
-const CACHE = 'buzzer-v1';
+const CACHE = 'buzzer-v2';
 const FICHIERS = [
   './',
   'index.html',
@@ -8,6 +8,13 @@ const FICHIERS = [
   'js/api.js',
   'js/view.js',
   'js/config.js',
+  'js/vendor/supabase.js',
+  'mentions-legales.html',
+  'fonts/unbounded-latin-700-normal.woff2',
+  'fonts/unbounded-latin-900-normal.woff2',
+  'fonts/dm-sans-latin-400-normal.woff2',
+  'fonts/dm-sans-latin-600-normal.woff2',
+  'fonts/dm-sans-latin-700-normal.woff2',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',
@@ -27,7 +34,7 @@ self.addEventListener('activate', (evenement) => {
 
 self.addEventListener('fetch', (evenement) => {
   const requete = evenement.request;
-  // On ne touche qu'aux fichiers de l'app : Supabase et les polices passent directement.
+  // On ne touche qu'aux fichiers de l'app : les appels à Supabase passent directement.
   if (requete.method !== 'GET' || new URL(requete.url).origin !== self.location.origin) {
     return;
   }

@@ -88,8 +88,25 @@ create policy "players_lecture" on public.players for select using (true);
 create policy "players_ajout"   on public.players for insert with check (true);
 create policy "buzzes_lecture"  on public.buzzes  for select using (true);
 
-grant execute on function public.buzz(text, uuid) to anon;
-grant execute on function public.rearm(text, integer) to anon;
+-- Droits d'accès : les projets Supabase récents ne les donnent plus automatiquement.
+-- Les règles RLS ci-dessus limitent ensuite ce que chaque droit permet.
+grant usage on schema public to anon, authenticated;
+grant select, insert on public.rooms   to anon, authenticated;
+grant select, insert on public.players to anon, authenticated;
+grant select         on public.buzzes  to anon, authenticated;
+
+grant execute on function public.buzz(text, uuid) to anon, authenticated;
+grant execute on function public.rearm(text, integer) to anon, authenticated;
 
 -- Temps réel : diffuser les changements de ces tables aux navigateurs.
 alter publication supabase_realtime add table public.rooms, public.players, public.buzzes;
+
+-- Confidentialité : chaque partie est supprimée au plus tard 24 heures après sa création,
+-- avec ses joueurs et ses buzz (suppression en cascade). La tâche passe toutes les 15 minutes
+-- et supprime les parties de plus de 23 h 45 : aucune ne dépasse donc 24 heures.
+create extension if not exists pg_cron;
+select cron.schedule(
+  'nettoyage-parties',
+  '*/15 * * * *',
+  $$delete from public.rooms where created_at < now() - interval '23 hours 45 minutes'$$
+);

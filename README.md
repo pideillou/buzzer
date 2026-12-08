@@ -18,7 +18,7 @@ C'est le serveur qui décide qui a buzzé le premier. La table `buzzes` n'accept
 
 1. Crée un projet sur https://supabase.com.
 2. Ouvre l'éditeur SQL, colle le contenu de `supabase/schema.sql` et lance-le. Le script crée les tables, les fonctions `buzz` et `rearm`, les règles d'accès (RLS) et active le temps réel sur les trois tables.
-3. Dans Project Settings, puis API, copie la Project URL et la clé `anon public`.
+3. Dans Project Settings, puis API Keys, copie la clé publishable (`sb_publishable_...`). L'URL du projet est `https://<project-id>.supabase.co`.
 4. Colle-les dans `js/config.js` :
 
 ```js
@@ -26,7 +26,13 @@ export const SUPABASE_URL = 'https://ton-projet.supabase.co';
 export const SUPABASE_ANON_KEY = 'ta-cle-anon';
 ```
 
-La clé `anon` est faite pour être publique. Ne mets jamais la clé `service_role` dans ce fichier.
+La clé publishable est faite pour être publique. Ne mets jamais une clé secrète (`sb_secret_...`) ni la clé `service_role` dans ce fichier.
+
+## Confidentialité
+
+- Les parties sont supprimées au plus tard 24 heures après leur création, par une tâche `pg_cron` créée à la fin de `schema.sql`.
+- Les polices et la bibliothèque supabase-js sont hébergées avec le site (`fonts/`, `js/vendor/`) : le navigateur ne contacte ni Google Fonts ni un CDN.
+- Les mentions légales et la politique de confidentialité sont dans `mentions-legales.html`. Si tu changes la durée de conservation ou ajoutes une donnée, mets cette page à jour.
 
 ## Lancer en local
 
@@ -63,4 +69,3 @@ git commit -m "Buzzer : première version"
 - Pas de comptes. Le droit de réarmer n'est vérifié que dans l'interface : quelqu'un qui bricole la console peut appeler `rearm`. Pour la V2, on peut passer par la connexion anonyme de Supabase et vérifier l'hôte côté serveur.
 - L'équité dépend du réseau : un joueur avec une connexion lente part avec un léger retard.
 - Un joueur qui quitte reste dans la liste. On ajoutera la présence en temps réel plus tard.
-- Les vieilles parties ne sont pas supprimées. Une tâche planifiée dans Supabase pourra les nettoyer.

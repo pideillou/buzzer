@@ -1,3 +1,39 @@
+/* Polices hébergées avec le site (licence SIL OFL 1.1, voir fonts/) : aucun appel à Google Fonts. */
+@font-face {
+  font-family: "Unbounded";
+  src: url("../fonts/unbounded-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Unbounded";
+  src: url("../fonts/unbounded-latin-900-normal.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 /* Tokens repris des variables de la maquette Figma « Buzzer - Maquette ». */
 :root {
   --fond: #14121f;
@@ -262,8 +298,60 @@ input[type="number"] {
   padding: 0 var(--espace-m);
 }
 
-.bouton.bas {
+.aide {
+  color: var(--texte-doux);
+  font-size: 0.875rem;
+}
+
+.aide.bas {
   margin-top: auto;
+}
+
+.pied {
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: 0 var(--espace-l) var(--espace-l);
+  text-align: center;
+}
+
+.legal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+}
+
+.legal section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+  padding: var(--espace-l);
+  border-radius: var(--rayon-l);
+  background: var(--surface);
+}
+
+.legal h2 {
+  font-family: var(--police-titre);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.legal h3 {
+  margin: var(--espace-s) 0 0;
+  font-size: 1rem;
+}
+
+.legal p {
+  color: var(--texte-doux);
+}
+
+.legal a {
+  color: var(--accent);
+}
+
+.pied a {
+  color: var(--texte-doux);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .bouton:disabled {

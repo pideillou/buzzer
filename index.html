@@ -9,10 +9,9 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Unbounded:wght@700;900&amp;display=swap">
+  <link rel="preload" href="fonts/unbounded-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/vendor/supabase.js" defer></script>
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -37,6 +36,7 @@
           <label for="rejoindre-nom">Ton pseudo</label>
           <input id="rejoindre-nom" name="nom" type="text" required maxlength="20" autocomplete="nickname">
         </div>
+        <p class="aide">Ton pseudo est visible par les joueurs de la partie. Il est supprimé automatiquement, au plus tard 24 heures après la création de la partie.</p>
         <button type="submit" class="bouton">Rejoindre</button>
       </form>
 
@@ -84,7 +84,8 @@
           <input id="creer-delai" name="delai" type="number" min="2" max="30" value="5" inputmode="numeric">
         </div>
 
-        <button type="submit" class="bouton bas">Créer la partie</button>
+        <p class="aide bas">Ton pseudo est visible par les joueurs de la partie. Il est supprimé automatiquement, au plus tard 24 heures après la création de la partie.</p>
+        <button type="submit" class="bouton">Créer la partie</button>
       </form>
     </section>
 
@@ -121,5 +122,8 @@
       <button id="bouton-quitter" type="button" class="lien">Quitter la partie</button>
     </section>
   </main>
+  <footer class="pied">
+    <a href="mentions-legales.html">Mentions légales et confidentialité</a>
+  </footer>
 </body>
 </html>

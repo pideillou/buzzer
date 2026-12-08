@@ -1,5 +1,6 @@
 // Accès aux données : toutes les communications avec Supabase passent par ce fichier.
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+// La bibliothèque Supabase est hébergée avec le site (js/vendor/supabase.js) : aucun CDN tiers.
+const { createClient } = globalThis.supabase;
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 
 export const estConfigure = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
